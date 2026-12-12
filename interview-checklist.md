@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.Module 1 - The arctitecture points us to the UI , its response and error handling , the gemini ai for communicating with the AI ,whenever a gemini api error occurs its displays "raise GeminiAPIError with a short message." The handler shows this as "AI call failed after 3 retries" to the user.
 2.
 3.
-4.
-5.
+4. Module 1 - A runtime error of 503 should be displayed on the screen for the retry case and error 503 , 429 and network timeouts for any wifi failuer or ddos type of attack where from a single wifi connection many requestion are incoming .
+5.Module 1 -only the synthetic and made up data should be allowed to be provided to the model also since the api keys are stores in the .env so those are never asked by the model .
 6.
-7.
-8.
+7. Module 1 - One answer costs about 75 - 82 tokens and it provides a answer in about 0.5 - 1 seconds based on the nework traffic and connectivity.roughly around 40 input tokens and 40 output tokens.
+8.Module 1 - I developed call-gemini() in the module 1 which basically any question which we tend to ask in the chat interface of our syste "finnacle desk" it answers by calling the api call using the general api key provided by the gemini api keys .
