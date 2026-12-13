@@ -37,26 +37,28 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1 - The arctitecture points us to the UI , its response and error handling , the gemini ai for communicating with the AI ,whenever a gemini api error occurs its displays "raise GeminiAPIError with a short message." The handler shows this as "AI call failed after 3 retries" to the user.
 module 3a- The chat page sends messages to handler.py, which validates the employee and opens an MCP connection to call get_my_expense_claims. The tool reads asker_id so it only returns that employee's claims, then the model formats the answer.
-module 3b - 
+module 3b - Added guard.py before the MCP connection - it uses regex to refuse requests about other employees before any AI call.
 
 2.Module 2 - we get to know that our answer is right by clearing getting the rule id stated in the answer provided by the model .
 
 3. Module 3a -  The agent can't access another employee's claims because the get_my_expense_claims tool takes no employee ID input - it reads asker_id from the request's _meta field that the desk controls, so the model can't forge it.
-Module 3b - 
+Module 3b -The agent can't process requests about other employees at all - guard.py scans for staff IDs with regex and refuses before opening MCP 
 
 4. Module 1 - A runtime error of 503 should be displayed on the screen for the retry case and error 503 , 429 and network timeouts for any wifi failuer or ddos type of attack where from a single wifi connection many requestion are incoming .
 5.Module 1 -only the synthetic and made up data should be allowed to be provided to the model also since the api keys are stores in the .env so those are never asked by the model .
 Module 3a - The model gets the user's question, the available tool  and after it requests the tool, the claims data that came back. Keys stay in .env, and the asker's ID goes in _meta to the tool, not to the model
-Module 3b - 
+
 
 6.Module 2 -Vectors compared by similarity; the best k kept (top-k)  like this data structures finds the meaning rather than just finding out the exact words .
-Module 3b - 
+Module 3b - the model now sees multiple tools After each tool call in the loop, results go back to the model so it can decide if it needs another tool or has enough to answer.
 
 7. Module 1 - One answer costs about 75 - 82 tokens and it provides a answer in about 0.5 - 1 seconds based on the nework traffic and connectivity.roughly around 40 input tokens and 40 output tokens.
 Module 2 - one answer cost about 791 tokens and it provides a answer in about 
 1.8 to 2 seconds 
 Module 3a -  one answer cost about 200 -400 tokens  total time is around 2 to 4 seconds .
+Module 3b - 300 -500 tokens and takes 5 to 8 seconds .
 
 8.Module 1 - I developed call-gemini() in the module 1 which basically any question which we tend to ask in the chat interface of our syste "finnacle desk" it answers by calling the api call using the general api key provided by the gemini api keys .
 Module 2 - Basically we first form chunks based on different rules that is 12 rules , then according to the rules the queries are then executed based on vector embeddings , cosine similarity .
 Module 3a - I built the get_my_expense_claims MCP tool that reads an employee's claims from a data source and returns them as a list of dicts with claim_id, amount, date, status, and description.
+module 3b - : I built guard.py regex check that refuses requests about other employees before any AI call and agent.py a LangGraph StateGraph with model step, tool step, and conditional routing that enforces the 4-call limit in code.
