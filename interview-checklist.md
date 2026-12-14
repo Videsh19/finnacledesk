@@ -44,6 +44,7 @@ module 3b - Added guard.py before the MCP connection - it uses regex to refuse r
 3. Module 3a -  The agent can't access another employee's claims because the get_my_expense_claims tool takes no employee ID input - it reads asker_id from the request's _meta field that the desk controls, so the model can't forge it.
 Module 3b -The agent can't process requests about other employees at all - guard.py scans for staff IDs with regex and refuses before opening MCP 
 Module 4 -  The AI cannot decide claims—that's enforced by keeping decide_claim() pure Python with no AI calls inside.
+Module 5 - The agent cannot  reuse approval links because each link carries a cryptographic signature that breaks if any character changes, and expired links are rejected based on timestamp comparison.
 
 4. Module 1 - A runtime error of 503 should be displayed on the screen for the retry case and error 503 , 429 and network timeouts for any wifi failuer or ddos type of attack where from a single wifi connection many requestion are incoming .
 5.Module 1 -only the synthetic and made up data should be allowed to be provided to the model also since the api keys are stores in the .env so those are never asked by the model .
@@ -53,6 +54,7 @@ Module 3a - The model gets the user's question, the available tool  and after it
 6.Module 2 -Vectors compared by similarity; the best k kept (top-k)  like this data structures finds the meaning rather than just finding out the exact words .
 Module 3b - the model now sees multiple tools After each tool call in the loop, results go back to the model so it can decide if it needs another tool or has enough to answer.
 Module 4 -  A set of (normalized_vendor, date) tuples built once from earlier claims makes each duplicate check a single lookup
+Module 5 - HMAC-SHA256 for tamper-proof signatures because it proves the link came from the server and hasn't been altered, and constant-time comparison to prevent attackers from measuring how long signature checks take.
 
 7. Module 1 - One answer costs about 75 - 82 tokens and it provides a answer in about 0.5 - 1 seconds based on the nework traffic and connectivity.roughly around 40 input tokens and 40 output tokens.
 Module 2 - one answer cost about 791 tokens and it provides a answer in about 
@@ -66,3 +68,4 @@ Module 2 - Basically we first form chunks based on different rules that is 12 ru
 Module 3a - I built the get_my_expense_claims MCP tool that reads an employee's claims from a data source and returns them as a list of dicts with claim_id, amount, date, status, and description.
 module 3b - : I built guard.py regex check that refuses requests about other employees before any AI call and agent.py a LangGraph StateGraph with model step, tool step, and conditional routing that enforces the 4-call limit in code.
 Module 4 - I built decide_claim() in claim_rules.py: three finance rules (meal limit, 30-day deadline, duplicates) in pure Python.
+module 5 - I built signed approval links that let the manager decide claims by clicking Approve or Reject, where only the first click counts even if two arrive simultaneously .
