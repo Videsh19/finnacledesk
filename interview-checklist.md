@@ -38,8 +38,10 @@ For each question, write two or three sentences in your own words, with one real
 1.Module 1 - The arctitecture points us to the UI , its response and error handling , the gemini ai for communicating with the AI ,whenever a gemini api error occurs its displays "raise GeminiAPIError with a short message." The handler shows this as "AI call failed after 3 retries" to the user.
 module 3a- The chat page sends messages to handler.py, which validates the employee and opens an MCP connection to call get_my_expense_claims. The tool reads asker_id so it only returns that employee's claims, then the model formats the answer.
 module 3b - Added guard.py before the MCP connection - it uses regex to refuse requests about other employees before any AI call.
+Module 6 - The chat page sends requests to the server, which calls the agent to answer questions or process receipts; the agent searches the handbook and checks expense rules, then Gemini generates the reply.
 
 2.Module 2 - we get to know that our answer is right by clearing getting the rule id stated in the answer provided by the model .
+Module 6 -I compare the rule ID in the answer against what the search found, and my eval cases catch when Gemini invents rules that don't exist.
 
 3. Module 3a -  The agent can't access another employee's claims because the get_my_expense_claims tool takes no employee ID input - it reads asker_id from the request's _meta field that the desk controls, so the model can't forge it.
 Module 3b -The agent can't process requests about other employees at all - guard.py scans for staff IDs with regex and refuses before opening MCP 
@@ -62,6 +64,7 @@ Module 2 - one answer cost about 791 tokens and it provides a answer in about
 Module 3a -  one answer cost about 200 -400 tokens  total time is around 2 to 4 seconds .
 Module 3b - 300 -500 tokens and takes 5 to 8 seconds .
 Module 4 - IT runs in under a millisecond with zero tokens because it's pure Python no AI call. The full filing flow  costs one Gemini call, around 1,500 tokens in 6 seconds.
+Module 6 -each answer uses about 1000-1500 input tokens and 50 - 200 output tokens
 
 8.Module 1 - I developed call-gemini() in the module 1 which basically any question which we tend to ask in the chat interface of our syste "finnacle desk" it answers by calling the api call using the general api key provided by the gemini api keys .
 Module 2 - Basically we first form chunks based on different rules that is 12 rules , then according to the rules the queries are then executed based on vector embeddings , cosine similarity .
@@ -69,3 +72,4 @@ Module 3a - I built the get_my_expense_claims MCP tool that reads an employee's 
 module 3b - : I built guard.py regex check that refuses requests about other employees before any AI call and agent.py a LangGraph StateGraph with model step, tool step, and conditional routing that enforces the 4-call limit in code.
 Module 4 - I built decide_claim() in claim_rules.py: three finance rules (meal limit, 30-day deadline, duplicates) in pure Python.
 module 5 - I built signed approval links that let the manager decide claims by clicking Approve or Reject, where only the first click counts even if two arrive simultaneously .
+Module 6 - I added two test cases to prove the system approves normal receipts automatically and catches malicious ones, 
